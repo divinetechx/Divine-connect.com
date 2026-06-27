@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Products - Divine Connect</title>
+  <link rel="stylesheet" href="styles-professional.css">
+  <style>
+    /* Products Page Layout */
+    .products-page {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 30px;
+      padding: 40px var(--spacing-lg);
+      background-color: #fafafa;
+      min-height: calc(100vh - 200px);
+    }
+
+    /* Sidebar */
+    .products-sidebar {
+      background-color: white;
+      border-radius: 8px;
+      padding: 25px;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0fdf4;
+    }
+
+    .filter-group {
+      margin-bottom: 25px;
+    }
+
+    .filter-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    .filter-group select,
+    .filter-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .filter-group select:focus,
+    .filter-group input:focus {
+      border-color: #00a651;
+      box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.1);
+    }
+
+    .checkbox-filter {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .checkbox-item label {
+      margin: 0;
+      cursor: pointer;
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+
+    .reset-filters {
+      width: 100%;
+      padding: 10px;
+      background-color: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #00a651;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .reset-filters:hover {
+      background-color: #f0fdf4;
+      border-color: #00a651;
+    }
+
+    /* Main Content */
+    .products-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .products-count {
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .sort-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-container label {
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .sort-container select {
+      padding: 8px 12px;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background-color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sort-container select:hover,
+    .sort-container select:focus {
+      border-color: #00a651;
+      outline: none;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-card:hover {
+      border-color: #00a651;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      transform: translateY(-6px);
+    }
+
+    .product-image-container {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background-color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #e52828;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .product-details {
+      padding: 15px;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .product-rating .stars {
+      color: #f0ad4e;
+    }
+
+    .product-location {
+      font-size: 0.8rem;
+      color: #999;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #00a651;
+      margin-bottom: 12px;
+    }
+
+    .product-action {
+      width: 100%;
+      padding: 10px;
+      background-color: #00a651;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .product-action:hover {
+      background-color: #008c3a;
+      transform: translateY(-2px);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 40px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+    }
+
+    .pagination button {
+      padding: 10px 20px;
+      background-color: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .pagination button:hover:not(:disabled) {
+      background-color: #00a651;
+      color: white;
+      border-color: #00a651;
+    }
+
+    .pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .pagination-info {
+      color: #999;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: white;
+      border-radius: 8px;
+    }
+
+    .empty-state h3 {
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .products-page {
+        grid-template-columns: 200px 1fr;
+        gap: 20px;
+        padding: 20px var(--spacing-md);
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .products-page {
+        grid-template-columns: 1fr;
+      }
+
+      .products-sidebar {
+        position: static;
+        margin-bottom: 20px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .products-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+
+      .sort-container {
+        width: 100%;
+      }
+
+      .sort-container select {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products-page {
+        padding: 15px var(--spacing-sm);
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .products-sidebar {
+        padding: 15px;
+      }
+
+      .sidebar-title {
+        margin-bottom: 15px;
+      }
+
+      .filter-group {
+        margin-bottom: 15px;
+      }
+
+      .product-details {
+        padding: 12px;
+      }
+
+      .product-price {
+        font-size: 1rem;
+      }
+    }
+
+    /* Loading animation */
+    .loading {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .product-card {
+      animation: fadeInUp 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="index-professional.html" class="logo">Divine Connect</a>
+        
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search products, categories...">
+          <button onclick="performSearch()">Search</button>
+        </div>
+        
+        <div class="user-menu">
+          <a href="login-professional.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Login</a>
+          <a href="register-professional.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;">Register</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      <div style="margin-bottom: 20px;">
+        <h1 style="font-size: 1.75rem; margin-bottom: 5px;">Products</h1>
+        <p style="color: #999;">Browse quality products from trusted local producers</p>
+      </div>
+    </div>
+
+    <div style="background-color: white; padding: 20px var(--spacing-lg);">
+      <div class="container">
+        <div class="products-page">
+          <!-- Sidebar Filters -->
+          <aside class="products-sidebar">
+            <div class="sidebar-title">Filters</div>
+
+            <div class="filter-group">
+              <label>Category</label>
+              <select id="categoryFilter" onchange="applyFilters()">
+                <option value="">All Categories</option>
+                <option value="agriculture">Agriculture</option>
+                <option value="livestock">Livestock</option>
+                <option value="food">Food Products</option>
+                <option value="vegetables">Vegetables</option>
+                <option value="fruits">Fruits</option>
+                <option value="manufacturing">Manufacturing</option>
+                <option value="textiles">Textiles</option>
+                <option value="furniture">Furniture</option>
+                <option value="handicrafts">Handicrafts</option>
+                <option value="building">Building Materials</option>
+                <option value="electronics">Electronics</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Price Range</label>
+              <input type="number" id="priceMin" placeholder="Min price" onchange="applyFilters()" style="margin-bottom: 10px;">
+              <input type="number" id="priceMax" placeholder="Max price" onchange="applyFilters()">
+            </div>
+
+            <div class="filter-group">
+              <label>Region</label>
+              <select id="regionFilter" onchange="applyFilters()">
+                <option value="">All Regions</option>
+                <option value="ashanti">Ashanti</option>
+                <option value="accra">Greater Accra</option>
+                <option value="eastern">Eastern</option>
+                <option value="central">Central</option>
+                <option value="northern">Northern</option>
+                <option value="volta">Volta</option>
+                <option value="western">Western</option>
+                <option value="upper-east">Upper East</option>
+                <option value="upper-west">Upper West</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Rating</label>
+              <select id="ratingFilter" onchange="applyFilters()">
+                <option value="">All Ratings</option>
+                <option value="5">5 Stars</option>
+                <option value="4">4+ Stars</option>
+                <option value="3">3+ Stars</option>
+              </select>
+            </div>
+
+            <button class="reset-filters" onclick="resetFilters()">Reset Filters</button>
+          </aside>
+
+          <!-- Products Section -->
+          <section class="products-main">
+            <!-- Header -->
+            <div class="products-header">
+              <div class="products-count">
+                Showing <span id="productCount">0</span> products
+              </div>
+              <div class="sort-container">
+                <label for="sortSelect">Sort by:</label>
+                <select id="sortSelect" onchange="applySorting()">
+                  <option value="newest">Newest</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="popular">Most Popular</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+              <!-- Sample Products -->
+              <div class="product-card">
+                <div class="product-image-container">
+                  <div style="width: 100%; height: 100%; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #ccc;">Product Image</div>
+                  <div class="product-badge">Top Seller</div>
+                </div>
+                <div class="product-details">
+                  <div class="product-name">Fresh Organic Farm Produce</div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★★</span>
+                    <span style="color: #999;">(245)</span>
+                  </div>
+                  <div class="product-location">Kumasi, Ashanti</div>
+                  <div class="product-price">25,000 - 40,000</div>
+                  <button class="product-action" onclick="viewProduct(1)">View Details</button>
+                </div>
+              </div>
+
+              <div class="product-card">
+                <div class="product-image-container">
+                  <div style="width: 100%; height: 100%; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #ccc;">Product Image</div>
+                </div>
+                <div class="product-details">
+                  <div class="product-name">Handcrafted Wooden Furniture</div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★</span>
+                    <span style="color: #999;">(128)</span>
+                  </div>
+                  <div class="product-location">Accra, Greater Accra</div>
+                  <div class="product-price">500,000 - 1,200,000</div>
+                  <button class="product-action" onclick="viewProduct(2)">View Details</button>
+                </div>
+              </div>
+
+              <div class="product-card">
+                <div class="product-image-container">
+                  <div style="width: 100%; height: 100%; background-color: #efefef; display: flex; align-items: center; justify-content: center; color: #ccc;">Product Image</div>
+                  <div class="product-badge" style="background-color: #f0ad4e;">-20%</div>
+                </div>
+                <div class="product-details">
+                  <div class="product-name">Fresh Vegetable Mix</div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★★</span>
+                    <span style="color: #999;">(456)</span>
+                  </div>
+                  <div class="product-location">Takoradi, Western</div>
+                  <div class="product-price">50,000</div>
+                  <button class="product-action" onclick="viewProduct(3)">View Details</button>
+                </div>
+              </div>
+
+              <div class="product-card">
+                <div class="product-image-container">
+                  <div style="width: 100%; height: 100%; background-color: #e8e8e8; display: flex; align-items: center; justify-content: center; color: #ccc;">Product Image</div>
+                </div>
+                <div class="product-details">
+                  <div class="product-name">Premium Textile Fabrics</div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★</span>
+                    <span style="color: #999;">(189)</span>
+                  </div>
+                  <div class="product-location">Tema, Greater Accra</div>
+                  <div class="product-price">150,000 - 300,000</div>
+                  <button class="product-action" onclick="viewProduct(4)">View Details</button>
+                </div>
+              </div>
+
+              <div class="product-card">
+                <div class="product-image-container">
+                  <div style="width: 100%; height: 100%; background-color: #ddd; display: flex; align-items: center; justify-content: center; color: #ccc;">Product Image</div>
+                </div>
+                <div class="product-details">
+                  <div class="product-name">Artisan Handicrafts Collection</div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★★</span>
+                    <span style="color: #999;">(312)</span>
+                  </div>
+                  <div class="product-location">Cape Coast, Central</div>
+                  <div class="product-price">35,000 - 85,000</div>
+                  <button class="product-action" onclick="viewProduct(5)">View Details</button>
+                </div>
+              </div>
+
+              <div class="product-card">
+                <div class="product-image-container">
+                  <div style="width: 100%; height: 100%; background-color: #d5d5d5; display: flex; align-items: center; justify-content: center; color: #ccc;">Product Image</div>
+                </div>
+                <div class="product-details">
+                  <div class="product-name">Quality Building Materials</div>
+                  <div class="product-rating">
+                    <span class="stars">★★★★</span>
+                    <span style="color: #999;">(267)</span>
+                  </div>
+                  <div class="product-location">Sekondi, Western</div>
+                  <div class="product-price">100,000 - 500,000</div>
+                  <button class="product-action" onclick="viewProduct(6)">View Details</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+              <button onclick="previousPage()" id="prevBtn">Previous</button>
+              <div class="pagination-info">
+                Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+              </div>
+              <button onclick="nextPage()" id="nextBtn">Next</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="margin-top: 40px;">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Divine Connect</h3>
+          <p>Your marketplace for quality local products</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="index-professional.html">Home</a>
+          <a href="#">Products</a>
+          <a href="#">Categories</a>
+          <a href="#">Contact</a>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Information</h3>
+          <a href="#">About</a>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">FAQ</a>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <a href="mailto:support@divineconnect.com">support@divineconnect.com</a>
+          <a href="tel:+233123456789">+233 123 456 789</a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Divine Connect. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Filter and sorting functions
+    function applyFilters() {
+      console.log('Applying filters...');
+      // Implementation would go here
+    }
+
+    function resetFilters() {
+      document.getElementById('categoryFilter').value = '';
+      document.getElementById('priceMin').value = '';
+      document.getElementById('priceMax').value = '';
+      document.getElementById('regionFilter').value = '';
+      document.getElementById('ratingFilter').value = '';
+      applyFilters();
+    }
+
+    function applySorting() {
+      console.log('Sorting applied...');
+      // Implementation would go here
+    }
+
+    function previousPage() {
+      console.log('Previous page');
+    }
+
+    function nextPage() {
+      console.log('Next page');
+    }
+
+    function viewProduct(id) {
+      alert('Redirecting to product details...');
+      // window.location.href = `product-details-professional.html?id=${id}`;
+    }
+
+    function performSearch() {
+      const searchTerm = document.getElementById('searchInput').value;
+      if (searchTerm.trim()) {
+        console.log('Searching for:', searchTerm);
+      }
+    }
+
+    // Search on Enter
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+  </script>
+</body>
+</html>

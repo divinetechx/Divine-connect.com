@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Divine Connect Marketplace</title>
+  <link rel="stylesheet" href="styles-professional.css">
+  <style>
+    /* Register Page Specific Styles */
+    .register-container {
+      min-height: 100vh;
+      background-color: #fafafa;
+      padding: 60px 20px;
+    }
+
+    .register-wrapper {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .register-header {
+      text-align: center;
+      margin-bottom: 50px;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    .register-logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #00a651;
+      margin-bottom: 20px;
+    }
+
+    .register-header h1 {
+      font-size: 2rem;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+
+    .register-header p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* Tabs */
+    .register-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 40px;
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-button {
+      padding: 16px;
+      border: none;
+      background-color: #f5f5f5;
+      color: #666;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .tab-button.active {
+      background-color: white;
+      color: #00a651;
+    }
+
+    .tab-button.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: #00a651;
+      animation: expandWidth 0.3s ease-out;
+    }
+
+    @keyframes expandWidth {
+      from {
+        width: 0;
+        left: 50%;
+      }
+      to {
+        width: 100%;
+        left: 0;
+      }
+    }
+
+    .tab-button:hover {
+      background-color: #fafafa;
+    }
+
+    /* Tab Content */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Form Card */
+    .form-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 40px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #1a1a1a;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #00a651;
+      box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Required indicator */
+    .required {
+      color: #e52828;
+      font-weight: bold;
+      margin-left: 2px;
+    }
+
+    /* Helper text */
+    .helper-text {
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    /* Checkbox */
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-group input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .checkbox-group a {
+      color: #00a651;
+      text-decoration: none;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #00a651;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background-color: #008c3a;
+      box-shadow: 0 8px 16px rgba(0, 166, 81, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .submit-btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* Login Link */
+    .login-prompt {
+      text-align: center;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e5e5;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .login-prompt a {
+      color: #00a651;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .login-prompt a:hover {
+      color: #008c3a;
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Password strength indicator */
+    .password-strength {
+      margin-top: 8px;
+      height: 4px;
+      background-color: #e5e5e5;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .password-strength-bar {
+      height: 100%;
+      width: 0%;
+      background-color: #e52828;
+      transition: all 0.3s ease;
+    }
+
+    .password-strength-bar.medium {
+      width: 50%;
+      background-color: #f0ad4e;
+    }
+
+    .password-strength-bar.strong {
+      width: 100%;
+      background-color: #10b981;
+    }
+
+    .password-strength-text {
+      font-size: 0.75rem;
+      margin-top: 5px;
+      color: #999;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .register-container {
+        padding: 40px 15px;
+      }
+
+      .form-card {
+        padding: 30px 20px;
+      }
+
+      .register-logo {
+        font-size: 1.5rem;
+      }
+
+      .register-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .register-container {
+        padding: 30px 10px;
+      }
+
+      .register-wrapper {
+        max-width: 100%;
+      }
+
+      .form-card {
+        padding: 20px 15px;
+        border-radius: 6px;
+      }
+
+      .register-tabs {
+        margin-bottom: 25px;
+      }
+
+      .tab-button {
+        padding: 12px;
+        font-size: 0.85rem;
+      }
+
+      .form-title {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 10px 12px;
+      }
+    }
+
+    /* Loading state */
+    .submit-btn.loading {
+      background-color: #999;
+      cursor: not-allowed;
+    }
+
+    .submit-btn.loading::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    @keyframes spin {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    /* Error state */
+    .form-group.error input,
+    .form-group.error select,
+    .form-group.error textarea {
+      border-color: #e52828;
+    }
+
+    .form-group.error input:focus,
+    .form-group.error select:focus,
+    .form-group.error textarea:focus {
+      box-shadow: 0 0 0 3px rgba(229, 40, 40, 0.1);
+    }
+
+    .error-message {
+      color: #e52828;
+      font-size: 0.8rem;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="register-wrapper">
+      <div class="register-header">
+        <div class="register-logo">Divine Connect</div>
+        <h1>Create Account</h1>
+        <p>Join our marketplace of local producers and buyers</p>
+      </div>
+
+      <!-- Registration Tabs -->
+      <div class="register-tabs">
+        <button type="button" class="tab-button active" data-tab="buyer-tab">
+          Buyer Registration
+        </button>
+        <button type="button" class="tab-button" data-tab="producer-tab">
+          Producer Registration
+        </button>
+      </div>
+
+      <!-- Buyer Registration Form -->
+      <div id="buyer-tab" class="tab-content active">
+        <div class="form-card">
+          <div class="form-title">Register as Buyer</div>
+
+          <form id="buyerForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="buyer-firstname">First Name <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="buyer-firstname" 
+                  name="firstName"
+                  placeholder="John"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="buyer-lastname">Last Name <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="buyer-lastname" 
+                  name="lastName"
+                  placeholder="Doe"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="buyer-email">Email Address <span class="required">*</span></label>
+              <input 
+                type="email" 
+                id="buyer-email" 
+                name="email"
+                placeholder="your@email.com"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="buyer-phone">Phone Number <span class="required">*</span></label>
+              <input 
+                type="tel" 
+                id="buyer-phone" 
+                name="phone"
+                placeholder="+233 123 456 7890"
+                required
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="buyer-region">Region <span class="required">*</span></label>
+                <select id="buyer-region" name="region" required>
+                  <option value="">Select Region</option>
+                  <option value="ashanti">Ashanti</option>
+                  <option value="greater-accra">Greater Accra</option>
+                  <option value="eastern">Eastern</option>
+                  <option value="central">Central</option>
+                  <option value="northern">Northern</option>
+                  <option value="volta">Volta</option>
+                  <option value="western">Western</option>
+                  <option value="upper-east">Upper East</option>
+                  <option value="upper-west">Upper West</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="buyer-city">City <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="buyer-city" 
+                  name="city"
+                  placeholder="Accra"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="buyer-password">Password <span class="required">*</span></label>
+              <input 
+                type="password" 
+                id="buyer-password" 
+                name="password"
+                placeholder="Create a strong password"
+                required
+              >
+              <div class="password-strength">
+                <div class="password-strength-bar"></div>
+              </div>
+              <div class="password-strength-text">Use at least 8 characters with uppercase, lowercase, and numbers</div>
+            </div>
+
+            <div class="form-group">
+              <label for="buyer-confirm-password">Confirm Password <span class="required">*</span></label>
+              <input 
+                type="password" 
+                id="buyer-confirm-password" 
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                required
+              >
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="buyer-terms" name="terms" required>
+              <label for="buyer-terms">
+                I agree to the Terms of Service and Privacy Policy
+              </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Buyer Account</button>
+
+            <div class="login-prompt">
+              Already have an account? <a href="login-professional.html">Sign in</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Producer Registration Form -->
+      <div id="producer-tab" class="tab-content">
+        <div class="form-card">
+          <div class="form-title">Register as Producer</div>
+
+          <form id="producerForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="producer-business">Business Name <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="producer-business" 
+                  name="businessName"
+                  placeholder="Your Business Name"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="producer-owner">Owner Name <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="producer-owner" 
+                  name="ownerName"
+                  placeholder="Full Name"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="producer-email">Email Address <span class="required">*</span></label>
+              <input 
+                type="email" 
+                id="producer-email" 
+                name="email"
+                placeholder="business@email.com"
+                required
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="producer-phone">Phone <span class="required">*</span></label>
+                <input 
+                  type="tel" 
+                  id="producer-phone" 
+                  name="phone"
+                  placeholder="+233 123 456 7890"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="producer-whatsapp">WhatsApp <span class="required">*</span></label>
+                <input 
+                  type="tel" 
+                  id="producer-whatsapp" 
+                  name="whatsapp"
+                  placeholder="+233 123 456 7890"
+                  required
+                >
+                <div class="helper-text">Buyers will contact you on this number</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="producer-category">Business Category <span class="required">*</span></label>
+              <select id="producer-category" name="category" required>
+                <option value="">Select Category</option>
+                <option value="agriculture">Agriculture</option>
+                <option value="livestock">Livestock</option>
+                <option value="food-products">Food Products</option>
+                <option value="vegetables">Vegetables</option>
+                <option value="fruits">Fruits</option>
+                <option value="manufacturing">Manufacturing</option>
+                <option value="textiles">Textiles</option>
+                <option value="furniture">Furniture</option>
+                <option value="handicrafts">Handicrafts</option>
+                <option value="building-materials">Building Materials</option>
+                <option value="electronics">Electronics</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="producer-region">Region <span class="required">*</span></label>
+                <select id="producer-region" name="region" required>
+                  <option value="">Select Region</option>
+                  <option value="ashanti">Ashanti</option>
+                  <option value="greater-accra">Greater Accra</option>
+                  <option value="eastern">Eastern</option>
+                  <option value="central">Central</option>
+                  <option value="northern">Northern</option>
+                  <option value="volta">Volta</option>
+                  <option value="western">Western</option>
+                  <option value="upper-east">Upper East</option>
+                  <option value="upper-west">Upper West</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="producer-city">City <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="producer-city" 
+                  name="city"
+                  placeholder="City"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="producer-description">Business Description <span class="required">*</span></label>
+              <textarea 
+                id="producer-description" 
+                name="description"
+                placeholder="Tell us about your business and products..."
+                required
+              ></textarea>
+              <div class="helper-text">Minimum 20 characters</div>
+            </div>
+
+            <div class="form-group">
+              <label for="producer-password">Password <span class="required">*</span></label>
+              <input 
+                type="password" 
+                id="producer-password" 
+                name="password"
+                placeholder="Create a strong password"
+                required
+              >
+              <div class="password-strength">
+                <div class="password-strength-bar"></div>
+              </div>
+              <div class="password-strength-text">Use at least 8 characters with uppercase, lowercase, and numbers</div>
+            </div>
+
+            <div class="form-group">
+              <label for="producer-confirm-password">Confirm Password <span class="required">*</span></label>
+              <input 
+                type="password" 
+                id="producer-confirm-password" 
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                required
+              >
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="producer-terms" name="terms" required>
+              <label for="producer-terms">
+                I agree to the Terms of Service and Privacy Policy
+              </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Producer Account</button>
+
+            <div class="login-prompt">
+              Already have an account? <a href="login-professional.html">Sign in</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        button.classList.add('active');
+        const tabId = button.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+
+    // Password strength indicator
+    function checkPasswordStrength(password) {
+      const bar = event.target.parentElement.querySelector('.password-strength-bar');
+      const text = event.target.parentElement.nextElementSibling;
+      
+      if (password.length < 8) {
+        bar.className = 'password-strength-bar';
+        text.textContent = 'Weak password - at least 8 characters required';
+      } else if (password.length < 12) {
+        bar.classList.add('medium');
+        text.textContent = 'Medium strength password';
+      } else {
+        bar.classList.add('strong');
+        text.textContent = 'Strong password';
+      }
+    }
+
+    document.querySelectorAll('input[type="password"]').forEach(input => {
+      input.addEventListener('input', function() {
+        checkPasswordStrength(this.value);
+      });
+    });
+
+    // Form submission
+    document.getElementById('buyerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating Account...';
+      
+      try {
+        // Your registration logic here
+        await authManager.handleBuyerRegister(e);
+      } catch (error) {
+        console.error('Registration error:', error);
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'Create Buyer Account';
+    });
+
+    document.getElementById('producerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating Account...';
+      
+      try {
+        // Your registration logic here
+        await authManager.handleProducerRegister(e);
+      } catch (error) {
+        console.error('Registration error:', error);
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'Create Producer Account';
+    });
+  </script>
+</body>
+</html>

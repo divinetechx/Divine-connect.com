@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divine Connect - Local Marketplace</title>
+  <link rel="stylesheet" href="styles-professional.css">
+  <style>
+    /* Home Page Specific Styles */
+    .hero-search {
+      position: relative;
+      margin-top: -40px;
+      z-index: 10;
+    }
+
+    .search-container {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-container input {
+      flex: 1;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .search-container input:focus {
+      box-shadow: 0 6px 16px rgba(0, 166, 81, 0.2);
+    }
+
+    .search-container button {
+      padding: 16px 30px;
+      background-color: white;
+      color: #00a651;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .search-container button:hover {
+      background-color: #f5f5f5;
+      transform: translateY(-2px);
+    }
+
+    /* Categories Section */
+    .categories-section {
+      margin-top: 60px;
+      padding: 40px var(--spacing-lg);
+      background-color: white;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1a1a1a;
+    }
+
+    .view-all {
+      color: #00a651;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .view-all:hover {
+      color: #008c3a;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 20px;
+    }
+
+    .category-card {
+      background-color: #fafafa;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .category-card:hover {
+      background-color: #f0fdf4;
+      border-color: #00a651;
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0, 166, 81, 0.15);
+    }
+
+    .category-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      display: block;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f0fdf4;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .category-card:hover .category-icon {
+      background-color: #00a651;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .category-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    /* Featured Section */
+    .featured-section {
+      padding: 40px var(--spacing-lg);
+      background-color: #fafafa;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .featured-product {
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .featured-product:hover {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      border-color: #00a651;
+      transform: translateY(-6px);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background-color: #f5f5f5;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .featured-product:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #e52828;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .stars {
+      color: #f0ad4e;
+    }
+
+    .rating-count {
+      color: #999;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #00a651;
+      margin-bottom: 10px;
+    }
+
+    .product-location {
+      font-size: 0.85rem;
+      color: #999;
+      margin-bottom: 10px;
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #00a651;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: #008c3a;
+      transform: translateY(-2px);
+    }
+
+    /* Sellers Section */
+    .sellers-section {
+      padding: 40px var(--spacing-lg);
+      background-color: white;
+    }
+
+    .sellers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .seller-card {
+      background-color: #fafafa;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #e5e5e5;
+      transition: all 0.3s ease;
+    }
+
+    .seller-card:hover {
+      border-color: #00a651;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .seller-avatar {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #00a651, #008c3a);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .seller-name {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #1a1a1a;
+      margin-bottom: 5px;
+    }
+
+    .seller-location {
+      font-size: 0.85rem;
+      color: #999;
+      margin-bottom: 10px;
+    }
+
+    .seller-rating {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-bottom: 15px;
+      color: #f0ad4e;
+      font-size: 0.9rem;
+    }
+
+    .seller-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: white;
+      color: #00a651;
+      border: 1px solid #00a651;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .seller-btn:hover {
+      background-color: #f0fdf4;
+      transform: translateY(-2px);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #00a651 0%, #008c3a 100%);
+      color: white;
+      padding: 60px var(--spacing-lg);
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 30px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cta-btn-primary {
+      background-color: white;
+      color: #00a651;
+    }
+
+    .cta-btn-primary:hover {
+      background-color: #f5f5f5;
+      transform: translateY(-2px);
+    }
+
+    .cta-btn-secondary {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .cta-btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Banner */
+    .promo-banner {
+      background: linear-gradient(90deg, #f0ad4e 0%, #f4a400 100%);
+      color: white;
+      padding: 15px var(--spacing-lg);
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .search-container {
+        flex-direction: column;
+      }
+
+      .search-container button {
+        width: 100%;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 15px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+      }
+
+      .sellers-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+
+      .cta-section h2 {
+        font-size: 1.5rem;
+      }
+
+      .cta-buttons {
+        gap: 10px;
+      }
+
+      .cta-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .search-container {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .sellers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 1.25rem;
+      }
+
+      .cta-section {
+        padding: 40px var(--spacing-lg);
+      }
+
+      .cta-section h2 {
+        font-size: 1.3rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .cta-btn {
+        width: 100%;
+      }
+    }
+
+    /* Animations */
+    .featured-product {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">Divine Connect</div>
+        
+        <nav style="display: none;">
+          <a href="#categories">Categories</a>
+          <a href="#sellers">Sellers</a>
+          <a href="#deals">Deals</a>
+        </nav>
+
+        <div class="search-bar" style="max-width: 400px;">
+          <input type="text" placeholder="Search products, categories...">
+          <button>Search</button>
+        </div>
+        
+        <div class="user-menu">
+          <a href="login-professional.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Login</a>
+          <a href="register-professional.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;">Register</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    New sellers welcome! Join thousands of local producers earning with Divine Connect
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Shop Local, Buy Better</h1>
+      <p>Discover quality products directly from Ghana's finest producers</p>
+      <div class="hero-buttons">
+        <a href="products-professional.html" class="btn btn-primary">Start Shopping</a>
+        <a href="register-professional.html" class="btn btn-secondary">Become a Seller</a>
+      </div>
+    </div>
+    
+    <div class="hero-search container">
+      <div class="search-container">
+        <input type="text" placeholder="What are you looking for?">
+        <button>Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <a href="products-professional.html" class="view-all">View All</a>
+      </div>
+
+      <div class="categories-grid">
+        <div class="category-card">
+          <span class="category-icon">Farming</span>
+          <div class="category-name">Agriculture</div>
+        </div>
+        <div class="category-card">
+          <span class="category-icon">Livestock</span>
+          <div class="category-name">Livestock</div>
+        </div>
+        <div class="category-card">
+          <span class="category-icon">Fresh</span>
+          <div class="category-name">Food Products</div>
+        </div>
+        <div class="category-card">
+          <span class="category-icon">Vegetables</span>
+          <div class="category-name">Vegetables</div>
+        </div>
+        <div class="category-card">
+          <span class="category-icon">Fruits</span>
+          <div class="category-name">Fruits</div>
+        </div>
+        <div class="category-card">
+          <span class="category-icon">Factory</span>
+          <div class="category-name">Manufacturing</div>
+        </div>
+        <div class="category-card">
+          <span class="category-icon">Fabric</span>
+          <div class="category-name">Textiles</div>
+        </div>
+        <div class="category-card">
+          <span class="category-icon">Furniture</span>
+          <div class="category-name">Furniture</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Products</h2>
+        <a href="products-professional.html" class="view-all">View All</a>
+      </div>
+
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="featured-product">
+          <div class="product-image">
+            <div style="width: 100%; height: 100%; background-color: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+            <div class="product-badge">Top Seller</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Premium Agricultural Products</div>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(245)</span>
+            </div>
+            <div class="product-price">25,000 - 40,000</div>
+            <div class="product-location">Kumasi, Ashanti</div>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="featured-product">
+          <div class="product-image">
+            <div style="width: 100%; height: 100%; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Handcrafted Wooden Furniture</div>
+            <div class="product-rating">
+              <span class="stars">★★★★</span>
+              <span class="rating-count">(128)</span>
+            </div>
+            <div class="product-price">500,000 - 1,200,000</div>
+            <div class="product-location">Accra, Greater Accra</div>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="featured-product">
+          <div class="product-image">
+            <div style="width: 100%; height: 100%; background-color: #e8e8e8; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+            <div class="product-badge">-20%</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Fresh Vegetable Collection</div>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(456)</span>
+            </div>
+            <div class="product-price">50,000</div>
+            <div class="product-location">Takoradi, Western</div>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="featured-product">
+          <div class="product-image">
+            <div style="width: 100%; height: 100%; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Premium Textile Materials</div>
+            <div class="product-rating">
+              <span class="stars">★★★★</span>
+              <span class="rating-count">(189)</span>
+            </div>
+            <div class="product-price">150,000 - 300,000</div>
+            <div class="product-location">Tema, Greater Accra</div>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="featured-product">
+          <div class="product-image">
+            <div style="width: 100%; height: 100%; background-color: #efefef; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Artisan Handicrafts</div>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(312)</span>
+            </div>
+            <div class="product-price">35,000 - 85,000</div>
+            <div class="product-location">Cape Coast, Central</div>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="featured-product">
+          <div class="product-image">
+            <div style="width: 100%; height: 100%; background-color: #dedede; display: flex; align-items: center; justify-content: center; color: #999;">Product Image</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Quality Building Materials</div>
+            <div class="product-rating">
+              <span class="stars">★★★★</span>
+              <span class="rating-count">(267)</span>
+            </div>
+            <div class="product-price">100,000 - 500,000</div>
+            <div class="product-location">Sekondi, Western</div>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Sellers Section -->
+  <section class="sellers-section" id="sellers">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Top Sellers</h2>
+        <a href="#" class="view-all">View All</a>
+      </div>
+
+      <div class="sellers-grid">
+        <div class="seller-card">
+          <div class="seller-avatar">FM</div>
+          <div class="seller-name">Farmer's Market</div>
+          <div class="seller-location">Ashanti Region</div>
+          <div class="seller-rating">
+            <span>★★★★★</span>
+            <span>4.8</span>
+          </div>
+          <button class="seller-btn">View Products</button>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-avatar" style="background: linear-gradient(135deg, #f0ad4e, #f4a400);">AM</div>
+          <div class="seller-name">Artisan Makers</div>
+          <div class="seller-location">Greater Accra</div>
+          <div class="seller-rating">
+            <span>★★★★★</span>
+            <span>4.9</span>
+          </div>
+          <button class="seller-btn">View Products</button>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">TC</div>
+          <div class="seller-name">Textile Co.</div>
+          <div class="seller-location">Central Region</div>
+          <div class="seller-rating">
+            <span>★★★★</span>
+            <span>4.7</span>
+          </div>
+          <button class="seller-btn">View Products</button>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-avatar" style="background: linear-gradient(135deg, #3b82f6, #1e40af);">FH</div>
+          <div class="seller-name">Furniture House</div>
+          <div class="seller-location">Greater Accra</div>
+          <div class="seller-rating">
+            <span>★★★★★</span>
+            <span>4.8</span>
+          </div>
+          <button class="seller-btn">View Products</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Start Your Shopping Journey?</h2>
+      <p>Discover quality products from trusted local producers across Ghana</p>
+      <div class="cta-buttons">
+        <a href="products-professional.html" class="cta-btn cta-btn-primary">Shop Now</a>
+        <a href="register-professional.html" class="cta-btn cta-btn-secondary">Become a Seller</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About Divine Connect</h3>
+          <p>A marketplace connecting local producers and buyers across Ghana with quality products and fair prices.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="#">Home</a>
+          <a href="#">Products</a>
+          <a href="#">Categories</a>
+          <a href="#">Sellers</a>
+          <a href="#">Contact</a>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Information</h3>
+          <a href="#">About Us</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Return Policy</a>
+          <a href="#">FAQ</a>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <a href="mailto:support@divineconnect.com">support@divineconnect.com</a>
+          <a href="tel:+233123456789">+233 123 456 789</a>
+          <p>Available Monday - Friday, 9AM - 5PM</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Divine Connect. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    // Search functionality
+    document.querySelectorAll('.search-bar input, .search-container input').forEach(input => {
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          const searchTerm = input.value;
+          if (searchTerm.trim()) {
+            window.location.href = `products-professional.html?search=${encodeURIComponent(searchTerm)}`;
+          }
+        }
+      });
+    });
+
+    // Add to cart buttons
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('Please login to add items to cart');
+        window.location.href = 'login-professional.html';
+      });
+    });
+
+    // Category cards
+    document.querySelectorAll('.category-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const category = this.querySelector('.category-name').textContent;
+        window.location.href = `products-professional.html?category=${encodeURIComponent(category)}`;
+      });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
